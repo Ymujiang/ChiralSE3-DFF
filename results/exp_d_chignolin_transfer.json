@@ -1,0 +1,344 @@
+{
+  "runs": [
+    {
+      "tag": "baseline_nf64",
+      "nf": 64,
+      "n_params": 600129,
+      "train_s": 2397.9392579200066,
+      "iid_test": {
+        "valid_frac": 0.998199999332428,
+        "tica_js": 0.012315596703403587,
+        "pwd_js": 0.002510700829451135,
+        "rmsd_js": 0.0012728902513179997,
+        "folded_frac_2p5A": 0.02758298270219729,
+        "rmsd_mean": 3.837599754333496,
+        "contact_freq_rmse": 0.016604576259851456,
+        "contact_freq_corr": 0.9982942065152657,
+        "seq_bond_js": 0.0018248651581575168,
+        "seq_bond_mean": 3.835007667541504,
+        "seq_bond_std": 0.06073186174035072,
+        "bond_break_frac": 3.7103823920093205e-06,
+        "steric_clash_frac": 0.0001272131105831767
+      },
+      "val_selected_i": 10,
+      "val_noise_check": {
+        "10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.06478104376852718,
+          "pwd_js": 0.013923869468271732,
+          "rmsd_js": 0.016086014435858935,
+          "folded_frac_2p5A": 0.01225,
+          "rmsd_mean": 3.971841812133789
+        },
+        "20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.06587220700108035,
+          "pwd_js": 0.01209787669185152,
+          "rmsd_js": 0.004670057467174822,
+          "folded_frac_2p5A": 0.02075,
+          "rmsd_mean": 3.8838164806365967
+        }
+      },
+      "sim_test": {
+        "i_10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.05309811901244437,
+          "pwd_js": 0.017521275732425293,
+          "rmsd_js": 0.019075114050841425,
+          "folded_frac_2p5A": 0.01115625,
+          "rmsd_mean": 4.003872394561768,
+          "contact_freq_rmse": 0.04954579845070839,
+          "contact_freq_corr": 0.9921227183905296,
+          "seq_bond_js": 0.10787094685661933,
+          "seq_bond_mean": 3.8386566638946533,
+          "seq_bond_std": 0.1417311131954193,
+          "bond_break_frac": 6.944444444444445e-06,
+          "steric_clash_frac": 4.3154761904761904e-05,
+          "msm_T_frob": 1.57115041822768,
+          "msm_row_js": 0.17709821152758962,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 450.81340664000163,
+          "sim_steps_per_sec": 88.728505875918
+        },
+        "i_20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.043509642698766796,
+          "pwd_js": 0.01040829242184003,
+          "rmsd_js": 0.0030846791794211237,
+          "folded_frac_2p5A": 0.02134375,
+          "rmsd_mean": 3.8652892112731934,
+          "contact_freq_rmse": 0.022223101928830147,
+          "contact_freq_corr": 0.996727943611595,
+          "seq_bond_js": 0.19991204942017568,
+          "seq_bond_mean": 3.8436641693115234,
+          "seq_bond_std": 0.2101491242647171,
+          "bond_break_frac": 0.0021006944444444445,
+          "steric_clash_frac": 8.92857142857143e-06,
+          "msm_T_frob": 1.7527835737136535,
+          "msm_row_js": 0.19435576175407307,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 450.8358542499991,
+          "sim_steps_per_sec": 88.7240879866202
+        }
+      },
+      "ckpt": "/home/ymujdb/tfo_journal_exp/chignolin_ckpts/baseline_nf64_60k.pt"
+    },
+    {
+      "tag": "evolved_nf64",
+      "nf": 64,
+      "n_params": 551928,
+      "train_s": 3469.0031881230025,
+      "iid_test": {
+        "valid_frac": 1.0,
+        "tica_js": 0.014171391732135814,
+        "pwd_js": 0.003042526597103427,
+        "rmsd_js": 0.0015995912662247716,
+        "folded_frac_2p5A": 0.028466666666666668,
+        "rmsd_mean": 3.8396968841552734,
+        "contact_freq_rmse": 0.013028020039200783,
+        "contact_freq_corr": 0.998920348331714,
+        "seq_bond_js": 0.005458183031684367,
+        "seq_bond_mean": 3.844423770904541,
+        "seq_bond_std": 0.3592807352542877,
+        "bond_break_frac": 0.0017296296296296296,
+        "steric_clash_frac": 0.00011111111111111112
+      },
+      "val_selected_i": 10,
+      "val_noise_check": {
+        "10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.06338011764071368,
+          "pwd_js": 0.026516751517063345,
+          "rmsd_js": 0.030709700478540387,
+          "folded_frac_2p5A": 0.0635,
+          "rmsd_mean": 4.025127410888672
+        },
+        "20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.06418198704256323,
+          "pwd_js": 0.01911162977621379,
+          "rmsd_js": 0.013667275738587323,
+          "folded_frac_2p5A": 0.0365,
+          "rmsd_mean": 3.959137201309204
+        }
+      },
+      "sim_test": {
+        "i_10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.04258680540519781,
+          "pwd_js": 0.043336879340411624,
+          "rmsd_js": 0.0645967761705312,
+          "folded_frac_2p5A": 0.06121875,
+          "rmsd_mean": 4.262875556945801,
+          "contact_freq_rmse": 0.07110258936882019,
+          "contact_freq_corr": 0.9705004491256575,
+          "seq_bond_js": 0.12092455720281309,
+          "seq_bond_mean": 4.071295738220215,
+          "seq_bond_std": 1.6329896450042725,
+          "bond_break_frac": 0.08025347222222222,
+          "steric_clash_frac": 1.1904761904761905e-05,
+          "msm_T_frob": 1.8457544698805477,
+          "msm_row_js": 0.2068495410460686,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 799.6177147069975,
+          "sim_steps_per_sec": 50.023904253618404
+        },
+        "i_20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.04127981690626299,
+          "pwd_js": 0.02593845387100095,
+          "rmsd_js": 0.02836596039709776,
+          "folded_frac_2p5A": 0.01865625,
+          "rmsd_mean": 4.083665370941162,
+          "contact_freq_rmse": 0.07432076334953308,
+          "contact_freq_corr": 0.9709707984030501,
+          "seq_bond_js": 0.20230395573531032,
+          "seq_bond_mean": 3.949188709259033,
+          "seq_bond_std": 1.1465790271759033,
+          "bond_break_frac": 0.03112152777777778,
+          "steric_clash_frac": 0.0001056547619047619,
+          "msm_T_frob": 1.8234452976710314,
+          "msm_row_js": 0.19151139695256883,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 798.0782171199971,
+          "sim_steps_per_sec": 50.120400659908874
+        }
+      },
+      "ckpt": "/home/ymujdb/tfo_journal_exp/chignolin_ckpts/evolved_nf64_60k.pt"
+    },
+    {
+      "tag": "baseline_nf128",
+      "nf": 128,
+      "n_params": 1390721,
+      "train_s": 2439.393844210994,
+      "iid_test": {
+        "valid_frac": 0.9994999766349792,
+        "tica_js": 0.010961145930718064,
+        "pwd_js": 0.0017943714610716545,
+        "rmsd_js": 0.0008517069416451198,
+        "folded_frac_2p5A": 0.030381857595464398,
+        "rmsd_mean": 3.8414692878723145,
+        "contact_freq_rmse": 0.015982255339622498,
+        "contact_freq_corr": 0.9984335388984807,
+        "seq_bond_js": 0.004484705706812998,
+        "seq_bond_mean": 3.835317611694336,
+        "seq_bond_std": 0.05729246884584427,
+        "bond_break_frac": 0.0,
+        "steric_clash_frac": 4.7642869053574406e-05
+      },
+      "val_selected_i": 10,
+      "val_noise_check": {
+        "10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.04905923660977145,
+          "pwd_js": 0.008582630873063943,
+          "rmsd_js": 0.005122938047069196,
+          "folded_frac_2p5A": 0.0195,
+          "rmsd_mean": 3.863615036010742
+        },
+        "20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.052013312179998245,
+          "pwd_js": 0.008883228091009611,
+          "rmsd_js": 0.009909872661297014,
+          "folded_frac_2p5A": 0.01125,
+          "rmsd_mean": 3.9117305278778076
+        }
+      },
+      "sim_test": {
+        "i_10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.016924061335627752,
+          "pwd_js": 0.0069092941398642424,
+          "rmsd_js": 0.003198405875496528,
+          "folded_frac_2p5A": 0.02365625,
+          "rmsd_mean": 3.8502020835876465,
+          "contact_freq_rmse": 0.03299360349774361,
+          "contact_freq_corr": 0.9965821741202484,
+          "seq_bond_js": 0.1056343356680392,
+          "seq_bond_mean": 3.8398020267486572,
+          "seq_bond_std": 0.1401759833097458,
+          "bond_break_frac": 0.0,
+          "steric_clash_frac": 1.636904761904762e-05,
+          "msm_T_frob": 1.4230928708064952,
+          "msm_row_js": 0.15553436142594398,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 479.26623881699925,
+          "sim_steps_per_sec": 83.4609174615227
+        },
+        "i_20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.02390370769249363,
+          "pwd_js": 0.007649519062292959,
+          "rmsd_js": 0.0032555430987661746,
+          "folded_frac_2p5A": 0.01971875,
+          "rmsd_mean": 3.8851232528686523,
+          "contact_freq_rmse": 0.03466464579105377,
+          "contact_freq_corr": 0.9950926334944682,
+          "seq_bond_js": 0.1996920389531385,
+          "seq_bond_mean": 3.8435842990875244,
+          "seq_bond_std": 0.20948836207389832,
+          "bond_break_frac": 0.0019444444444444444,
+          "steric_clash_frac": 0.0,
+          "msm_T_frob": 1.5681449666684304,
+          "msm_row_js": 0.16234384993280587,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 479.8160667080083,
+          "sim_steps_per_sec": 83.36527843771012
+        }
+      },
+      "ckpt": "/home/ymujdb/tfo_journal_exp/chignolin_ckpts/baseline_nf128_60k.pt"
+    },
+    {
+      "tag": "evolved_nf128",
+      "nf": 128,
+      "n_params": 1048760,
+      "train_s": 3627.6675404090056,
+      "iid_test": {
+        "valid_frac": 1.0,
+        "tica_js": 0.015489084659165257,
+        "pwd_js": 0.0033434821573498537,
+        "rmsd_js": 0.0015875376448842855,
+        "folded_frac_2p5A": 0.027266666666666668,
+        "rmsd_mean": 3.832124948501587,
+        "contact_freq_rmse": 0.013083509169518948,
+        "contact_freq_corr": 0.9989353535989757,
+        "seq_bond_js": 0.004952180990589714,
+        "seq_bond_mean": 3.834421396255493,
+        "seq_bond_std": 0.11968943476676941,
+        "bond_break_frac": 0.0008740740740740741,
+        "steric_clash_frac": 0.00011746031746031746
+      },
+      "val_selected_i": 20,
+      "val_noise_check": {
+        "10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.07399694825101172,
+          "pwd_js": 0.025840279323133125,
+          "rmsd_js": 0.01004782315503771,
+          "folded_frac_2p5A": 0.04225,
+          "rmsd_mean": 3.8920464515686035
+        },
+        "20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.06323095657712106,
+          "pwd_js": 0.015831517114006582,
+          "rmsd_js": 0.00690282020626977,
+          "folded_frac_2p5A": 0.04,
+          "rmsd_mean": 3.861637592315674
+        }
+      },
+      "sim_test": {
+        "i_10": {
+          "valid_frac": 1.0,
+          "tica_js": 0.05499810236814434,
+          "pwd_js": 0.031953802507603525,
+          "rmsd_js": 0.016765193936884103,
+          "folded_frac_2p5A": 0.02675,
+          "rmsd_mean": 3.9862637519836426,
+          "contact_freq_rmse": 0.07211058586835861,
+          "contact_freq_corr": 0.980505058297543,
+          "seq_bond_js": 0.11046229148321962,
+          "seq_bond_mean": 3.844952344894409,
+          "seq_bond_std": 0.21146805584430695,
+          "bond_break_frac": 0.003576388888888889,
+          "steric_clash_frac": 0.0,
+          "msm_T_frob": 1.7450537000106077,
+          "msm_row_js": 0.19066862930735978,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 798.5569434050121,
+          "sim_steps_per_sec": 50.09035401964165
+        },
+        "i_20": {
+          "valid_frac": 1.0,
+          "tica_js": 0.04463087499057743,
+          "pwd_js": 0.025938661528296516,
+          "rmsd_js": 0.021501784841839344,
+          "folded_frac_2p5A": 0.02790625,
+          "rmsd_mean": 4.005606174468994,
+          "contact_freq_rmse": 0.052554190158843994,
+          "contact_freq_corr": 0.9833265325907435,
+          "seq_bond_js": 0.20395299308333092,
+          "seq_bond_mean": 3.850067377090454,
+          "seq_bond_std": 0.3685024678707123,
+          "bond_break_frac": 0.013284722222222222,
+          "steric_clash_frac": 8.333333333333333e-05,
+          "msm_T_frob": 1.82013659721859,
+          "msm_row_js": 0.19413461915611144,
+          "exploded": 0,
+          "nan_trajs": 0,
+          "sim_s": 800.5984573939932,
+          "sim_steps_per_sec": 49.9626243725262
+        }
+      },
+      "ckpt": "/home/ymujdb/tfo_journal_exp/chignolin_ckpts/evolved_nf128_60k.pt"
+    }
+  ]
+}
