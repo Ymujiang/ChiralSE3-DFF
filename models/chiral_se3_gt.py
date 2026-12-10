@@ -29,9 +29,12 @@ def smooth_dist(r2: torch.Tensor) -> torch.Tensor:
 
 
 def compute_forces(
-    energy: torch.Tensor, positions: torch.Tensor, training: bool = True
+    energy: torch.Tensor,
+    positions: torch.Tensor,
+    training: bool = True,
+    project_torque: bool = True,
 ) -> torch.Tensor:
-    """Conservative forces f = -dE/dx with C^2 rigid-torque projection at eval."""
+    """Negative gradient f = -d(Phi)/dx with optional C^2 rigid-torque projection at eval."""
     gradient = torch.autograd.grad(
         outputs=energy,
         inputs=positions,
@@ -44,7 +47,7 @@ def compute_forces(
     if gradient is None:
         raise RuntimeError("Gradient after computing forces is None.")
     f = -1.0 * gradient
-    if not training:
+    if (not training) and project_torque:
         tau = torch.linalg.cross(positions, f, dim=-1).sum(dim=1)
         eye = torch.eye(3, device=positions.device, dtype=positions.dtype)
         x2 = (positions * positions).sum(dim=-1)
@@ -165,7 +168,11 @@ class VectorScalarLayer(nn.Module):
 
 
 class ChiralSE3GraphTransformer(nn.Module):
-    """Exact SE(3)-invariant, chirality-preserving vector-scalar energy network."""
+    """Exact SE(3)-invariant, chirality-preserving vector-scalar log-density potential.
+
+    Outputs eps_hat = -nabla_x Phi_theta(x, t) = +nabla_x U_theta(x, t), so physical
+    denoising force fields are obtained via f_CG = -(k_B T / (c_norm * sigma)) * eps_hat.
+    """
 
     def __init__(
         self,
@@ -178,6 +185,8 @@ class ChiralSE3GraphTransformer(nn.Module):
         use_distances: bool = False,
         conservative: bool = True,
         multiscale: bool = False,
+        bond_prior: Optional[tuple] = None,
+        project_torque: bool = True,
         ablation: Optional[str] = None,
     ):
         super().__init__()
@@ -188,6 +197,8 @@ class ChiralSE3GraphTransformer(nn.Module):
         self.use_distances = use_distances
         self.conservative = conservative
         self.multiscale = multiscale
+        self.bond_prior = bond_prior
+        self.project_torque = project_torque
         self.ablation = ablation
 
         n_time = 1 + 2 * 16
@@ -364,12 +375,23 @@ class ChiralSE3GraphTransformer(nn.Module):
             if self.conservative:
                 gates = torch.sigmoid(t_b @ self.gate_w + self.gate_b)
                 w_lo, w_hi, w_net = gates[:, :, 0:1], gates[:, :, 1:2], gates[:, :, 2:3]
+                # bowl is summed once over i<j with shape (bs, 1, 1); broadcasting to (bs, N, 1)
+                # yields effective coefficient N * bowl_lambda upon autograd summation over nodes.
                 bowl = self.bowl_lambda * F.softplus(r2_pair - self.bowl_r2)
                 bowl = bowl.triu(diagonal=1).sum(dim=(-1, -2), keepdim=True)
                 ac = alphas.reshape(bs, 1, 1).to(x.dtype) if alphas is not None else self._alpha_cumprod(t_b)
                 quad = (x * x).sum(dim=-1, keepdim=True) * (torch.sqrt(1.0 - ac + 1e-6) * 0.5)
                 energy = w_net * output - w_lo * bowl - w_hi * quad
+                if self.bond_prior is not None and n_nodes > 1:
+                    r0_s, sig_s = self.bond_prior
+                    dr_seq = x[:, 1:] - x[:, :-1]
+                    d_seq = smooth_dist((dr_seq * dr_seq).sum(dim=-1))
+                    mu_t = torch.sqrt(ac.squeeze(-1) + 1e-8) * float(r0_s)
+                    var_t = ac.squeeze(-1) * (float(sig_s) ** 2) + 2.0 * (1.0 - ac.squeeze(-1)) + 1e-6
+                    k_t = torch.sqrt(1.0 - ac.squeeze(-1) + 1e-6) / var_t
+                    v_bond = (0.5 * k_t * ((d_seq - mu_t) ** 2).sum(dim=-1, keepdim=True)).unsqueeze(-1)
+                    energy = energy - (v_bond / float(n_nodes))
                 if return_energy:
                     return energy
-                return compute_forces(energy, x, self.training)
+                return compute_forces(energy, x, self.training, project_torque=self.project_torque)
             return output
